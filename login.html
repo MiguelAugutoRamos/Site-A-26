@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soja IA - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-soja: #008b8b;
+            --laranja-action: #ff7f27;
+            --bg-gradiente: radial-gradient(circle, #ffffff 0%, #e0e0e0 100%);
+            --borda-input: #ccc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-gradiente);
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 60px 45px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* Estilizando a Logo como link */
+        .brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .brand:hover { opacity: 0.8; }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            background-color: var(--verde-soja);
+            clip-path: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
+            display: flex; justify-content: center; align-items: center;
+            color: white;
+        }
+
+        .brand span { font-size: 28px; font-weight: 500; color: #333; }
+
+        h2 { 
+            color: var(--verde-soja); 
+            font-size: 36px; 
+            font-weight: 800; 
+            margin-bottom: 40px;
+        }
+
+        .input-group { position: relative; margin-bottom: 20px; }
+
+        .input-group i.main-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 50px 16px 55px;
+            border: 1.5px solid var(--borda-input);
+            border-radius: 15px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            color: #555;
+        }
+
+        .input-group input:focus { border-color: var(--verde-soja); }
+
+        .toggle-password {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #333;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+        }
+
+        .btn-login {
+            width: 70%;
+            background-color: var(--laranja-action);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 15px;
+            font-size: 22px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #e66a1f;
+            transform: scale(1.02);
+        }
+        .btn-login:active { transform: scale(0.98); }
+
+        .footer-text { 
+            margin-top: 30px; 
+            font-size: 14px; 
+            font-weight: 700; 
+            color: #000; 
+        }
+
+        .footer-text a { 
+            color: var(--verde-soja); 
+            text-decoration: none; 
+            border-bottom: 1.5px solid var(--verde-soja);
+            transition: 0.2s;
+        }
+        .footer-text a:hover { background-color: rgba(0, 139, 139, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <a href="pagina_inicial.html" class="brand">
+            <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+            <span>Soja IA</span>
+        </a>
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <i class="far fa-envelope main-icon"></i>
+                <input type="email" id="email" placeholder="E-mail" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock main-icon"></i>
+                <input type="password" id="passInput" placeholder="Senha" required>
+                <i class="far fa-eye-slash toggle-password" id="eyeIcon"></i>
+            </div>
+
+            <button type="submit" class="btn-login">Entrar</button>
+        </form>
+
+        <p class="footer-text">
+            Não tem uma conta? <a href="cadastro.html">Cadastrar-se</a>
+        </p>
+    </div>
+
+    <script>
+        // 1. Funcionalidade de Mostrar/Esconder Senha
+        const passInput = document.getElementById('passInput');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        eyeIcon.addEventListener('click', function () {
+            const isPassword = passInput.type === 'password';
+            passInput.type = isPassword ? 'text' : 'password';
+            
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // 2. Funcionalidade do Botão Entrar
+        const loginForm = document.getElementById('loginForm');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita recarregar a página
+            
+            const email = document.getElementById('email').value;
+            
+            // Simulação simples de login bem-sucedido
+            console.log("Tentativa de login com:", email);
+            
+            // Redireciona para a página principal
+            window.location.href = "pagina_inicial.html"; 
+        });
+    </script>
+
+</body>
+</html>
