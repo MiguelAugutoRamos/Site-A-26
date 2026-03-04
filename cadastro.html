@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soja IA - Cadastro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-soja: #008b8b;
+            --laranja-action: #ff7f27;
+            --bg-gradiente: radial-gradient(circle, #ffffff 0%, #e0e0e0 100%);
+            --borda-input: #ccc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-gradiente);
+        }
+
+        .register-card {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            text-decoration: none; /* Para o link não ficar azul */
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            background-color: var(--verde-soja);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex; justify-content: center; align-items: center;
+            color: white;
+        }
+
+        .brand span { font-size: 28px; font-weight: 500; color: #333; }
+
+        h2 { color: var(--verde-soja); font-size: 32px; font-weight: 800; margin-bottom: 35px; }
+
+        .input-group { position: relative; margin-bottom: 18px; }
+
+        .input-group i.main-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 45px 15px 50px;
+            border: 1.5px solid var(--borda-input);
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus { border-color: var(--verde-soja); }
+
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #333;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+        }
+
+        .btn-register {
+            width: 100%;
+            background-color: var(--laranja-action);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover { background-color: #e66a1f; transform: scale(1.02); }
+        .btn-register:active { transform: scale(0.98); }
+
+        .footer-text { margin-top: 25px; font-size: 14px; font-weight: 600; color: #333; }
+        .footer-text a { color: var(--verde-soja); text-decoration: none; font-weight: 700; transition: 0.2s; }
+        .footer-text a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <a href="pagina_inicial.html" class="brand">
+            <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+            <span>Soja IA</span>
+        </a>
+
+        <h2>Cadastrar-se</h2>
+
+        <form id="registerForm">
+            <div class="input-group">
+                <i class="far fa-user main-icon"></i>
+                <input type="text" id="userName" placeholder="Nome completo" required>
+            </div>
+
+            <div class="input-group">
+                <i class="far fa-envelope main-icon"></i>
+                <input type="email" id="userEmail" placeholder="E-mail" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock main-icon"></i>
+                <input type="password" id="passwordInput" placeholder="Crie uma senha" required>
+                <i class="far fa-eye-slash toggle-password" id="toggleIcon"></i>
+            </div>
+
+            <button type="submit" class="btn-register">Cadastrar</button>
+        </form>
+
+        <p class="footer-text">
+            Já tem uma conta? <a href="login.html">Faça login</a>
+        </p>
+    </div>
+
+    <script>
+        // 1. Lógica para Mostrar/Esconder Senha
+        const passwordInput = document.getElementById('passwordInput');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        toggleIcon.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // 2. Lógica para o Formulário de Cadastro
+        const registerForm = document.getElementById('registerForm');
+
+        registerForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // Impede o recarregamento da página
+
+            // Pega os valores (pode usar para salvar em um banco de dados futuramente)
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+
+            // Simulação de cadastro
+            alert(`Bem-vindo, ${name}! Seu cadastro com o e-mail ${email} foi realizado com sucesso.`);
+            
+            // Redireciona para a página inicial ou Dashboard após o cadastro
+            window.location.href = "pagina_inicial.html";
+        });
+    </script>
+
+</body>
+</html>
